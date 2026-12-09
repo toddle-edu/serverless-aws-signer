@@ -121,8 +121,7 @@ class ServerlessPlugin {
 
     if (this.serverless.service.package.individually === true) {
       for (let lambda_function in lambda_functions) {
-        // Since merge mutates the first object in a set, we need to pass an empty object. Otherwise, it'll rewrite the default configuration
-        // https://stackoverflow.com/questions/19965844/lodash-difference-between-extend-assign-and-merge#comment57512843_19966511
+        // _.merge writes into its first argument, so start from a fresh object to keep defaultConfig intact for the next function
         const mergedConfig = _.merge({}, defaultConfig, this.serverless.service.custom.signer, lambda_functions[lambda_function].signer);
 
         const packagePath = (lambda_functions[lambda_function].package) ? (lambda_functions[lambda_function].package.artifact) : (null)
@@ -196,8 +195,7 @@ class ServerlessPlugin {
     const layers = this.serverless.service.layers;
 
     for (let layer in layers) {
-      // Since merge mutates the first object in a set, we need to pass an empty object. Otherwise, it'll rewrite the default configuration
-      // https://stackoverflow.com/questions/19965844/lodash-difference-between-extend-assign-and-merge#comment57512843_19966511
+      // _.merge writes into its first argument, so start from a fresh object to keep defaultConfig intact for the next layer
       const mergedConfig = _.merge({}, defaultConfig, this.serverless.service.custom.signer, layers[layer].signer);
 
       const packagePath = (layers[layer].package) ? (layers[layer].package.artifact) : (null)
